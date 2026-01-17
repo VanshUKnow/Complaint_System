@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <div class="container wide">
+        <div class="header">
+            <h1>Admin Dashboard</h1>
+            <a href="/logout" class="btn-logout">Logout</a>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Title & Category</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in complaints %}
+                <tr>
+                    <td>
+                        <strong>{{ c.user_name }}</strong><br>
+                        <small>{{ c.email }}</small>
+                    </td>
+                    <td>
+                        <strong>{{ c.title }}</strong><br>
+                        <span class="badge">{{ c.category }}</span>
+                    </td>
+                    <td>{{ c.created_at.strftime('%Y-%m-%d') }}</td>
+                    <td class="status-{{ c.status|lower|replace(' ', '-') }}">{{ c.status }}</td>
+                    <td><a href="/edit/{{ c.id }}" class="btn-edit">Manage</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <title>Complaint System</title>
+</head>
+<body>
+    <div class="container {% if session.get('user_id') %}wide{% endif %}">
+        {% if session.get('user_id') %}
+            <div class="header">
+                <h1>Hello, {{ user.name }}</h1>
+                <a href="/logout" class="btn-logout">Logout</a>
+            </div>
+
+            <div class="card">
+                <h2>Lodge a New Complaint</h2>
+                <form action="/submit_complaint" method="POST">
+                    <input type="text" name="title" placeholder="Complaint Title (e.g., WiFi Issue)" required>
+                    <input type="text" name="category" placeholder="Category (e.g., IT, Canteen, Hostel)" required>
+                    <textarea name="description" placeholder="Describe your issue in detail..." required></textarea>
+                    <button type="submit">Submit Complaint</button>
+                </form>
+            </div>
+
+            <div class="history-section">
+                <h3>Your Complaint History</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Status</th>
+                            <th>Admin Response</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for c in complaints %}
+                        <tr>
+                            <td>{{ c.title }}</td>
+                            <td class="status-{{ c.status|lower|replace(' ', '-') }}">{{ c.status }}</td>
+                            <td>{{ c.admin_response or 'No response yet' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        {% else %}
+            <h1>Login</h1>
+            <form action="/login" method="POST" class="auth-form">
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+            <p>Don't have an account? <a href="/register">Register here</a></p>
+        {% endif %}
+    </div>
+</body>
+</html>
